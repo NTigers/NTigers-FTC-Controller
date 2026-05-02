@@ -1,0 +1,33 @@
+package org.firstinspires.ftc.teamcode.Sistemas.Movimentacao;
+
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Gamepad;
+
+public class Andar1Controle {
+    DcMotor motorRight, motorLeft;
+    double speed = 0.5; // velocidade base
+
+    public Andar1Controle(HardwareMap hardwareMap) {
+        // obtém os motores configurados no hardware
+        motorLeft = hardwareMap.get(DcMotor.class, "motor0");
+        motorRight = hardwareMap.get(DcMotor.class, "motor1");
+    }
+
+    public void control(Gamepad gamepad1) {
+        // alterna entre velocidade reduzida e máxima
+        if (gamepad1.left_bumper) speed = 0.5;
+        else if (gamepad1.right_bumper) speed = 1;
+
+        // tentativa de rampa progressiva (não funciona como esperado)
+        for (double i = 0; i == speed; i += .05) {
+            // cálculo de potência para cada motor usando arcade drive
+            motorLeft.setPower((gamepad1.left_stick_y * -1 + gamepad1.left_stick_x) * i);
+            motorRight.setPower((gamepad1.left_stick_y - gamepad1.left_stick_x * -1) * i);
+        }
+
+        // aplica potência final diretamente com o speed definido usando arcade drive
+        motorLeft.setPower((gamepad1.left_stick_y * -1 + gamepad1.left_stick_x) * speed);
+        motorRight.setPower((gamepad1.left_stick_y - gamepad1.left_stick_x * -1) * speed);
+    };
+}
