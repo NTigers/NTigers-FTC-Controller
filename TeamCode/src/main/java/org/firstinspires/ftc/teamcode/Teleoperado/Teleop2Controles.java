@@ -10,6 +10,9 @@ import org.firstinspires.ftc.teamcode.Sistemas.Canhao.Canhao2Controles;
 import org.firstinspires.ftc.teamcode.Sistemas.Elevador.Eleva2Controles;
 import org.firstinspires.ftc.teamcode.Sistemas.Movimentacao.Andar2Controles;
 
+// Classe responsável pelo controle teleoperado do robô usando dois controles.
+// Esta classe permite ao operador controlar todos os sistemas do robô em tempo real
+// através de dois gamepads: gamepad1 para movimentação, gamepad2 para canhão e elevador.
 @TeleOp(name = "Controlar 2 Controles")
 public class Teleop2Controles extends OpMode {
 

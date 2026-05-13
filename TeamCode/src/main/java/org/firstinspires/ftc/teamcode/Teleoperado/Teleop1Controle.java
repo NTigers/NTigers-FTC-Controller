@@ -11,14 +11,19 @@ import org.firstinspires.ftc.teamcode.Sistemas.Movimentacao.Andar1Controle;
 import org.firstinspires.ftc.teamcode.Sistemas.Elevador.Eleva1Controle;
 import org.firstinspires.ftc.teamcode.Sistemas.Rampa.Rampa1Controle;
 
+// Classe responsável pelo controle teleoperado do robô usando um controle.
+// Esta classe permite ao operador controlar todos os sistemas do robô em tempo real
+// através do gamepad, incluindo movimentação, canhão, elevador e rampa.
 @TeleOp(name="Controlar 1 controle")
 public class Teleop1Controle extends OpMode {
 
+    // Instâncias dos sistemas de controle do robô
     private Andar1Controle andar;     // controle do sistema de movimentação
     private Canhao1Controle Canhao;   // controle do canhão
     private Eleva1Controle Eleva;     // controle do elevador
     private Rampa1Controle Rampa;     // controle da rampa (servo)
 
+    // Parâmetros e referência da IMU (Unidade de Medição Inercial) para orientação
     IMU.Parameters IMUparameters;     // parâmetros da IMU
     IMU imu;                           // referência da IMU
     YawPitchRollAngles robotOrientation; // leitura dos ângulos da IMU

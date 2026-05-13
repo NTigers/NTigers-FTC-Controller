@@ -4,10 +4,16 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+// Classe responsável pelo controle do servo da rampa do robô usando um controle.
+// Permite ajuste fino da posição da rampa através dos botões X e B,
+// com sistema de inversão automática nos limites para movimento contínuo.
 public class Rampa1Controle {
+    // Servo da rampa
     Servo servo;
+    // Variável que armazena a posição/ângulo atual do servo
     double angulo = 0; // variável usada como posição
 
+    // Construtor da classe - inicializa o servo da rampa.
     public Rampa1Controle(HardwareMap hardwareMap) {
         // obtém o servo configurado como "servo" no hardware
         servo = hardwareMap.get(Servo.class, "servo");
@@ -15,6 +21,9 @@ public class Rampa1Controle {
         servo.setPosition(angulo);
     }
 
+    // Controla a posição da rampa baseado nos botões X e B do gamepad.
+    // X incrementa o ângulo, B decrementa. Sistema de inversão automática nos limites.
+    // retorna Posição atual do servo (0.0 a 1.0)
     public double Controlar(Gamepad gamepad1) {
         // incremento quando X está pressionado
         if (gamepad1.x) {
